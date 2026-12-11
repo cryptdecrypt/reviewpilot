@@ -1,28 +1,28 @@
 # ReviewPilot
 
-Open-source review management untuk UMKM — kumpulkan, pantau, dan balas review Google dari satu dashboard.
+Open-source review management for small businesses — collect, monitor, and reply to your Google reviews from one dashboard.
 
-- 🌐 Cloud hosted: mulai $9/bln — tanpa kontrak
-- 🐳 Self-host gratis: `docker compose up` dalam 15 menit
-- 📄 Lisensi: AGPLv3 (core) + Commercial (`ee/`)
+- 🌐 Cloud hosted: from $9/month — no contracts
+- 🐳 Self-host free: `docker compose up` in 15 minutes
+- 📄 License: AGPLv3 (core) + Commercial (`ee/`)
 
 ## Quick Start (self-host)
 
 ```bash
-git clone https://github.com/<you>/reviewpilot.git
+git clone https://github.com/cryptdecrypt/reviewpilot.git
 cd reviewpilot
-cp docker/.env.example .env      # isi SECRET & konfigurasi SMTP
+cp docker/.env.example docker/.env    # fill in secrets & SMTP config
 docker compose -f docker/docker-compose.yml up -d
-# buka http://localhost:3000
+# open http://localhost:3000
 ```
 
 ## Status
-🚧 MVP dalam pengembangan — lihat [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+🚧 MVP in active development — see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Pricing (cloud)
-| Tier | Harga | Isi |
+| Tier | Price | Includes |
 |---|---|---|
-| Starter | $9/bln | 1 lokasi, link/QR, template, digest email |
-| Growth | $19/bln | + widget website, dashboard tren |
-| Pro | $29/bln | + AI draft balasan, 3 lokasi |
-| Agency | $99/bln | white-label, 25 lokasi (`ee/`) |
+| Starter | $9/mo | 1 location, review link/QR, reply templates, email digest |
+| Growth | $19/mo | + website widget, trends dashboard |
+| Pro | $29/mo | + AI-drafted replies, 3 locations |
+| Agency | $99/mo | white-label, 25 client locations (`ee/`) |

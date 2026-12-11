@@ -49,7 +49,7 @@ model Location {
   tenant   Tenant @relation(fields: [tenantId], references: [id])
   name     String
   address  String?
-  // Google integration (v1.1, setelah GBP API approved)
+  // Google integration (v1.1, after GBP API approval)
   gbpLocationId String? @unique
   reviews  Review[]
   reviewLinks ReviewLink[]
@@ -61,7 +61,7 @@ model Review {
   id        String   @id @default(cuid())
   locationId String
   source    Source   @default(GOOGLE)
-  externalId String? @unique // untuk sync GBP nanti
+  externalId String? @unique // for future GBP sync
   author    String?
   rating    Int      // 1..5
   body      String   @db.Text
