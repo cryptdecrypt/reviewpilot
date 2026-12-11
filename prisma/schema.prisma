@@ -28,8 +28,6 @@ model Tenant {
   locations Location[]
   templates ReplyTemplate[]
   subscription Subscription?
-
-  @@map("tenants")
 }
 
 model Membership {
