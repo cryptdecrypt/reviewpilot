@@ -8,9 +8,10 @@ export async function GET(request: Request) {
 
   const verifiedEmail = await consumeMagicToken(email, token);
   if (!verifiedEmail) {
-    return NextResponse.redirect(new URL("/login?error=expired", url.origin));
+    // Relative Location: always stays on the host the user is browsing.
+    return new NextResponse(null, { status: 303, headers: { Location: "/login?error=expired" } });
   }
   const user = await getOrCreateUser(verifiedEmail);
   await createSessionToken(user.id);
-  return NextResponse.redirect(new URL("/onboarding", url.origin));
+  return new NextResponse(null, { status: 303, headers: { Location: "/onboarding" } });
 }
