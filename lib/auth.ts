@@ -6,7 +6,7 @@ import { prisma } from "./prisma";
 export const SESSION_COOKIE = "rp_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 30; // 30 days
 
-export async function createSessionToken(userId: string): Promise<string> {
+export async function createSessionToken(userId: string, secure = false): Promise<string> {
   const token = randomBytes(32).toString("hex");
   await prisma.session.create({
     data: { userId, token, expiresAt: new Date(Date.now() + SESSION_TTL_MS) },
@@ -14,7 +14,9 @@ export async function createSessionToken(userId: string): Promise<string> {
   const jar = await cookies();
   jar.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    // Only mark secure when actually served over HTTPS — a secure cookie
+    // silently dropped over plain HTTP locks users out of their session.
+    secure,
     sameSite: "lax",
     maxAge: SESSION_TTL_MS / 1000,
     path: "/",

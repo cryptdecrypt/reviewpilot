@@ -12,6 +12,8 @@ export async function GET(request: Request) {
     return new NextResponse(null, { status: 303, headers: { Location: "/login?error=expired" } });
   }
   const user = await getOrCreateUser(verifiedEmail);
-  await createSessionToken(user.id);
+  const secure = request.headers.get("x-forwarded-proto") === "https" ||
+    url.protocol === "https:";
+  await createSessionToken(user.id, secure);
   return new NextResponse(null, { status: 303, headers: { Location: "/onboarding" } });
 }
