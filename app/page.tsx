@@ -26,8 +26,21 @@ export default function Landing() {
           fontSize: 13,
         }}
       >
-        🚧 MVP in active development — v1.0 coming soon
+        🚧 MVP in active development
       </span>
+      <a href="/login" style={{ ...cta, textDecoration: "none" }}>
+        Sign in / Create account →
+      </a>
     </main>
   );
 }
+
+const cta: React.CSSProperties = {
+  background: "#4f46e5",
+  color: "#fff",
+  border: "none",
+  borderRadius: 8,
+  padding: "12px 24px",
+  fontSize: 15,
+  fontWeight: 600,
+};
