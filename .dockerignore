@@ -1,5 +1,9 @@
 node_modules
 .next
 .git
+# never bake env files into the build — runtime env only
+.env
+.env*.local
+*.env
 docker/.env
 *.log
