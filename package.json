@@ -27,9 +27,9 @@
   },
   "homepage": "https://github.com/cryptdecrypt/reviewpilot#readme",
   "dependencies": {
-    "@prisma/client": "^7.10.1",
+    "@prisma/client": "^6.19.3",
     "next": "^16.5.1",
-    "prisma": "^8.0.0-rc.42",
+    "prisma": "^6.19.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

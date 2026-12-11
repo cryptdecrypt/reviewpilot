@@ -87,6 +87,7 @@ model ReplyTemplate {
 
 model ReviewLink {
   id       String   @id @default(cuid())
+  locationId String
   location Location @relation(fields: [locationId], references: [id])
   slug     String   @unique
   clicks   Int      @default(0)
