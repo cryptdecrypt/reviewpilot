@@ -1,7 +1,7 @@
 {
   "name": "reviewpilot",
   "version": "1.0.0",
-  "description": "Open-source review management untuk UMKM — kumpulkan, pantau, dan balas review Google dari satu dashboard.",
+  "description": "Open-source review management SaaS for small businesses — collect, monitor, and reply to Google reviews from one dashboard.",
   "main": "index.js",
   "directories": {
     "doc": "docs",
