@@ -1,36 +1,36 @@
-# MIGRATION.md — Strategi Portabilitas Server
+# MIGRATION.md — Server Portability Strategy
 
-Prinsip: **repo GitHub + Docker Compose = 100% portable.** VPS mana pun yang baru
-cukup punya Docker; tidak ada state di luar repo + satu Docker volume.
+Principle: **GitHub repo + Docker Compose = 100% portable.** Any new VPS only
+needs Docker; there is no state outside the repo + one Docker volume.
 
-## Yang stateful (satu-satunya data yang perlu dipindah saat migrasi)
-| Data | Lokasi | Backup |
+## Stateful data (the only thing that must move during a migration)
+| Data | Location | Backup |
 |---|---|---|
-| Database PostgreSQL | Docker volume `docker_pgdata` | `pg_dump` harian otomatis → offsite (R2/S3) |
-| `.env` | `docker/.env` di server | TIDAK di git; simpan salinan aman (password manager / enkrip) |
+| PostgreSQL database | Docker volume `docker_pgdata` | Daily `pg_dump` → offsite (R2/S3) |
+| `.env` | `docker/.env` on the server | NOT in git; keep a secure copy (password manager / encrypted) |
 
-## Migrasi ke VPS baru (checklist 15 menit)
+## Migrating to a new VPS (15-minute checklist)
 ```bash
-# VPS LAMA: dump DB terakhir
+# OLD VPS: dump the database one last time
 docker compose -f docker/docker-compose.yml exec -T db \
   pg_dump -U reviewpilot reviewpilot > backup_$(date +%F).sql
 
-# VPS BARU: install docker
+# NEW VPS: install Docker
 curl -fsSL https://get.docker.com | sh
 usermod -aG docker ubuntu
 
-# pull repo, restore env, restore data
-git clone https://github.com/<you>/reviewpilot.git && cd reviewpilot
-cp docker/.env.example docker/.env   # isi ulang nilai dari password manager
+# pull the repo, restore env, restore data
+git clone https://github.com/cryptdecrypt/reviewpilot.git && cd reviewpilot
+cp docker/.env.example docker/.env   # fill in values from your password manager
 docker compose -f docker/docker-compose.yml up -d
 cat backup_YYYY-MM-DD.sql | docker compose -f docker/docker-compose.yml exec -T db \
   psql -U reviewpilot reviewpilot
 
-# DNS: arahkan A record domain ke IP VPS baru. Selesai (SSL otomatis via Caddy).
+# DNS: point the domain's A record to the new VPS IP. Done (SSL is automatic via Caddy).
 ```
 
-## Aturan yang menjaga portabilitas
-1. Jangan instal service apapun di VPS di luar Docker (tanpa apt install runtime).
-2. Semua konfigurasi via `.env` — tidak ada hardcode IP/host di kode.
-3. Semua dependensi tercantum di `docker-compose.yml` + `Dockerfile`.
-4. Backup DB offsite otomatis (cron + rclone) — migrasi tanpa takut kehilangan data.
+## Rules that keep us portable
+1. Never install any service on the VPS outside Docker (no runtime packages via apt).
+2. All configuration via `.env` — no hardcoded IPs/hosts in code.
+3. All dependencies are declared in `docker-compose.yml` + `Dockerfile`.
+4. Automated offsite DB backups (cron + rclone) — migrate without fear of data loss.
