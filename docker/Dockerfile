@@ -21,4 +21,4 @@ COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/public ./public
 USER app
 EXPOSE 3000
-CMD ["npm", "run", "start"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npm run start"]
