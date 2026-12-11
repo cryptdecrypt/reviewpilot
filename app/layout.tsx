@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReviewPilot — Review management for small businesses",
+  title: "ReviewPilot — Review Management for Local Businesses",
   description:
-    "Collect, monitor, and reply to your Google reviews from one dashboard. Open source, from $9/month, no contracts.",
+    "Collect, manage and reply to customer reviews from one simple dashboard. Get more 5-star reviews with shareable review links and QR codes.",
 };
 
 export default function RootLayout({
   children,
-}: {
-  children: React.ReactNode;
-}) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: "system-ui, sans-serif" }}>
-        {children}
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

@@ -21,61 +21,102 @@ export default async function DashboardPage() {
   const replyRate = reviewCount ? Math.round((repliedCount / reviewCount) * 100) : 0;
 
   return (
-    <main style={{ minHeight: "100vh", padding: 32, background: "#f8fafc" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-        <h1 style={{ fontSize: 24, margin: 0 }}>
-          {tenant.name} <span style={{ color: "#94a3b8", fontSize: 16 }}>— Dashboard</span>
-        </h1>
-        <span style={{ color: "#64748b", fontSize: 14 }}>{user.email}</span>
+    <div className="min-h-screen bg-cream-50">
+      {/* Top bar */}
+      <header className="sticky top-0 z-40 border-b border-cream-100 bg-cream-50/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
+          <div className="flex items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-maroon-800 text-lg text-white">
+              ★
+            </span>
+            <span className="text-lg font-bold text-maroon-950">
+              Review<span className="text-maroon-600">Pilot</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-neutral-500 sm:block">{user.email}</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-maroon-100 text-sm font-bold text-maroon-800">
+              {user.email.charAt(0).toUpperCase()}
+            </span>
+          </div>
+        </div>
       </header>
 
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginBottom: 28 }}>
-        <Stat label="Total reviews" value={reviewCount} />
-        <Stat label="Replied" value={repliedCount} />
-        <Stat label="Reply rate" value={`${replyRate}%`} />
-        <Stat label="Reply templates" value={templates} />
-      </div>
+      <main className="mx-auto max-w-6xl px-5 py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-extrabold text-maroon-950">
+              Good to see you, {tenant.name} 👋
+            </h1>
+            <p className="mt-1 text-sm text-neutral-500">
+              Here&apos;s how your reviews are doing today.
+            </p>
+          </div>
+        </div>
 
-      <section style={panel}>
-        <h2 style={{ fontSize: 18, margin: "0 0 12px" }}>Recent reviews</h2>
-        {reviews.length === 0 ? (
-          <p style={{ color: "#64748b" }}>
-            No reviews yet. Add your first review from the inbox, or share your review
-            link with customers. (Inbox &amp; QR generator arrive in the next update.)
-          </p>
-        ) : (
-          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-            {reviews.map((r) => (
-              <li key={r.id} style={{ padding: "10px 0", borderBottom: "1px solid #e2e8f0" }}>
-                <strong>{"⭐".repeat(r.rating)}</strong>{" "}
-                <span style={{ color: "#475569" }}>{r.author ?? "Anonymous"}</span>
-                <span style={{
-                  marginLeft: 8, fontSize: 12, padding: "2px 8px", borderRadius: 999,
-                  background: r.status === "REPLIED" ? "#dcfce7" : "#fef9c3",
-                }}>{r.status}</span>
-                <p style={{ margin: "4px 0 0", color: "#334155" }}>{r.body}</p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </main>
-  );
-}
+        {/* Stats */}
+        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <StatCard icon="💬" label="Total reviews" value={reviewCount} />
+          <StatCard icon="✅" label="Replied" value={repliedCount} />
+          <StatCard icon="📈" label="Reply rate" value={`${replyRate}%`} />
+          <StatCard icon="⚡" label="Reply templates" value={templates} />
+        </div>
 
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div style={{ background: "#fff", border: "1px solid #e5e7eb", borderRadius: 12, padding: "14px 20px", minWidth: 150 }}>
-      <div style={{ fontSize: 13, color: "#64748b" }}>{label}</div>
-      <div style={{ fontSize: 26, fontWeight: 700 }}>{value}</div>
+        {/* Recent reviews */}
+        <section className="card mt-8 p-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-bold text-maroon-950">Recent reviews</h2>
+            <span className="rounded-full bg-maroon-50 px-3 py-1 text-xs font-semibold text-maroon-800">
+              {reviewCount} total
+            </span>
+          </div>
+          {reviews.length === 0 ? (
+            <div className="mt-5 rounded-2xl border-2 border-dashed border-maroon-200 bg-maroon-50/40 p-8 text-center">
+              <div className="text-3xl">📭</div>
+              <p className="mt-3 font-semibold text-maroon-950">No reviews yet</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-neutral-600">
+                Share your review link with customers or scan-ready QR codes —
+                the Inbox &amp; QR generator arrive in the next update.
+              </p>
+            </div>
+          ) : (
+            <ul className="mt-4 divide-y divide-cream-100">
+              {reviews.map((r) => (
+                <li key={r.id} className="flex items-start justify-between gap-4 py-3.5">
+                  <div>
+                    <div className="text-sm text-gold-500">{"★".repeat(r.rating)}<span className="text-cream-100">{"★".repeat(5 - r.rating)}</span></div>
+                    <div className="mt-0.5 text-sm font-medium text-neutral-800">
+                      {r.author ?? "Anonymous"}
+                    </div>
+                    <p className="mt-0.5 text-sm text-neutral-600">{r.body}</p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      r.status === "REPLIED"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-maroon-100 text-maroon-800"
+                    }`}
+                  >
+                    {r.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
     </div>
   );
 }
 
-const panel: React.CSSProperties = {
-  background: "#fff",
-  border: "1px solid #e5e7eb",
-  borderRadius: 12,
-  padding: 20,
-  maxWidth: 760,
-};
+function StatCard({ icon, label, value }: { icon: string; label: string; value: string | number }) {
+  return (
+    <div className="card p-5">
+      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-maroon-50 text-lg">
+        {icon}
+      </div>
+      <div className="mt-3 text-3xl font-extrabold text-maroon-950">{value}</div>
+      <div className="mt-0.5 text-xs font-medium text-neutral-500">{label}</div>
+    </div>
+  );
+}

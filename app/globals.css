@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* ReviewPilot brand palette — deep maroon base with warm gold accent */
+@theme {
+  --color-maroon-50: #fdf3f4;
+  --color-maroon-100: #fbe7e9;
+  --color-maroon-200: #f6cdd2;
+  --color-maroon-300: #eda6ae;
+  --color-maroon-400: #e07a88;
+  --color-maroon-500: #cf4f63;
+  --color-maroon-600: #b83850;
+  --color-maroon-700: #99263f;
+  --color-maroon-800: #7a1e2b;
+  --color-maroon-900: #5c1521;
+  --color-maroon-950: #3d0d14;
+  --color-gold-400: #e3b45a;
+  --color-gold-500: #d9a441;
+  --color-gold-600: #b98432;
+  --color-cream-50: #faf7f4;
+  --color-cream-100: #f3ede7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream-50);
+  color: #1f1a1b;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #99263f 0%, #7a1e2b 100%);
+  color: #fff;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px -8px rgba(122, 30, 43, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(122, 30, 43, 0.65);
+}
+.btn-secondary {
+  background: #fff;
+  color: #7a1e2b;
+  border: 1.5px solid #eda6ae;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.4rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.15s ease;
+}
+.btn-secondary:hover {
+  background: var(--color-maroon-50);
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--color-cream-100);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px -18px rgba(61, 13, 20, 0.25);
+}
