@@ -1,2 +1,25 @@
-node_modules
-.next
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next
+.next/
+out/
+build/
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# env & secrets — JANGAN PERNAH COMMIT
+.env
+.env*.local
+docker/.env
+*.pem
+*.key
+*.jks
+play-store-service-account.json
+
+# misc
+.DS_Store
+*.log
+.vscode/
