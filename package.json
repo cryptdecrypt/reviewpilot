@@ -1,0 +1,44 @@
+{
+  "name": "reviewpilot",
+  "version": "1.0.0",
+  "description": "Open-source review management untuk UMKM — kumpulkan, pantau, dan balas review Google dari satu dashboard.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cryptdecrypt/reviewpilot.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/cryptdecrypt/reviewpilot/issues"
+  },
+  "homepage": "https://github.com/cryptdecrypt/reviewpilot#readme",
+  "dependencies": {
+    "@prisma/client": "^7.10.1",
+    "next": "^16.5.1",
+    "prisma": "^8.0.0-rc.42",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

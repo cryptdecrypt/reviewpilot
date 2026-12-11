@@ -1,0 +1,153 @@
+// ReviewPilot — Prisma schema (AGPLv3)
+// Multi-tenant sejak hari-1: semua data bisnis terikat tenantId.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  memberships Membership[]
+  sessions  Session[]
+}
+
+model Tenant {
+  id        String   @id @default(cuid())
+  name      String
+  industry  String   @default("general")
+  createdAt DateTime @default(now())
+  members   Membership[]
+  locations Location[]
+  templates ReplyTemplate[]
+  subscription Subscription?
+
+  @@map("tenants")
+}
+
+model Membership {
+  id       String @id @default(cuid())
+  userId   String
+  tenantId String
+  role     Role   @default(OWNER)
+  user     User   @relation(fields: [userId], references: [id])
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+
+  @@unique([userId, tenantId])
+}
+
+model Location {
+  id       String @id @default(cuid())
+  tenantId String
+  name     String
+  address  String?
+  // Google integration (v1.1, setelah GBP API approved)
+  gbpLocationId String? @unique
+  reviews  Review[]
+  reviewLinks ReviewLink[]
+
+  @@index([tenantId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  locationId String
+  source    Source   @default(GOOGLE)
+  externalId String? @unique // untuk sync GBP nanti
+  author    String?
+  rating    Int      // 1..5
+  body      String   @db.Text
+  status    ReviewStatus @default(UNREPLIED)
+  replyText String?  @db.Text
+  repliedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  location  Location @relation(fields: [locationId], references: [id])
+
+  @@index([locationId, status])
+}
+
+model ReplyTemplate {
+  id        String   @id @default(cuid())
+  tenantId  String
+  industry  String   @default("general")
+  sentiment Sentiment @default(POSITIVE) // POSITIVE | NEUTRAL | NEGATIVE
+  title     String
+  body      String   @db.Text
+  useCount  Int      @default(0)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+}
+
+model ReviewLink {
+  id       String   @id @default(cuid())
+  location Location @relation(fields: [locationId], references: [id])
+  slug     String   @unique
+  clicks   Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Subscription {
+  id       String @id @default(cuid())
+  tenantId String @unique
+  plan     Plan   @default(STARTER)
+  status   SubStatus @default(TRIALING)
+  provider String? // lemonsqueezy | paddle | stripe
+  externalId String?
+  trialEndsAt DateTime?
+  currentPeriodEnd DateTime?
+  tenant   Tenant @relation(fields: [tenantId], references: [id])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum Source {
+  GOOGLE
+  MANUAL
+  FACEBOOK
+  TRIPADVISOR
+  YELP
+}
+
+enum ReviewStatus {
+  UNREPLIED
+  REPLIED
+  ARCHIVED
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+enum Plan {
+  STARTER
+  GROWTH
+  PRO
+  AGENCY
+}
+
+enum SubStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}

@@ -1,23 +1,2 @@
-# dependencies
-node_modules/
-.pnp
-.pnp.js
-
-# next
-.next/
-out/
-build/
-
-# env & secrets — JANGAN PERNAH COMMIT
-.env
-.env*.local
-docker/.env
-*.pem
-*.key
-play-store-service-account.json
-upload-keystore.jks
-
-# misc
-.DS_Store
-*.log
-.vscode/
+node_modules
+.next
