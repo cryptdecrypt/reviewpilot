@@ -115,6 +115,14 @@ model Session {
   user      User     @relation(fields: [userId], references: [id])
 }
 
+model MagicLink {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
 enum Role {
   OWNER
   STAFF

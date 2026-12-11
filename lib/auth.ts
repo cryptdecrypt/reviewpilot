@@ -46,23 +46,17 @@ export async function getCurrentTenant() {
 
 export async function createMagicToken(email: string): Promise<string> {
   const token = randomBytes(24).toString("hex");
-  await prisma.session.deleteMany({ where: { token: { startsWith: "magic:" }, userId: email } });
-  await prisma.session.create({
-    data: {
-      userId: email,
-      token: `magic:${token}`,
-      expiresAt: new Date(Date.now() + 1000 * 60 * 15),
-    },
+  await prisma.magicLink.deleteMany({ where: { email } });
+  await prisma.magicLink.create({
+    data: { email, token, expiresAt: new Date(Date.now() + 1000 * 60 * 15) },
   });
   return token;
 }
 
 export async function consumeMagicToken(email: string, token: string) {
-  const record = await prisma.session.findUnique({
-    where: { token: `magic:${token}` },
-  });
-  if (!record || record.userId !== email || record.expiresAt < new Date()) return null;
-  await prisma.session.delete({ where: { id: record.id } });
+  const record = await prisma.magicLink.findUnique({ where: { token } });
+  if (!record || record.email !== email || record.expiresAt < new Date()) return null;
+  await prisma.magicLink.delete({ where: { id: record.id } });
   return email;
 }
 
